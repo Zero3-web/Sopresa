@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorpresa Especial · Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.js" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-container">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <!-- Particles Background -->
+    <div class="particles-container" id="particlesContainer"></div>
+    
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i data-lucide="party-popper" style="color: var(--success-color);"></i>
+            </div>
+            <h3>¡Pista Desbloqueada!</h3>
+            <p id="modalMessage">Has desbloqueado una nueva pista especial</p>
+            <button class="modal-button" onclick="closeModal()">Continuar</button>
+        </div>
+    </div>
+
+    <div class="app">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header" data-intro="¡Hola Gabriela! 💕 Bienvenida a tu Dashboard de Sorpresas. Aquí descubrirás paso a paso lo que he preparado para ti." data-step="1">
+                <div class="logo">
+                    <i data-lucide="heart"></i>
+                    <span>Sorpresa</span>
+                </div>
+            </div>
+            
+            <div class="nav-menu">
+                <div class="nav-item active" data-step="clues" data-intro="En 'Pistas' podrás ver todas las pistas que se irán desbloqueando cada 2 días. ¡Cada una revela un detalle de nuestra aventura!" data-step="2">
+                    <i data-lucide="puzzle"></i>
+                    <span>Pistas</span>
+                </div>
+                <div class="nav-item" data-step="overview" data-intro="En 'Resumen' puedes ver las estadísticas: cuántos días han pasado, cuántas pistas has desbloqueado y el progreso general." data-step="3">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Resumen</span>
+                </div>
+                <div class="nav-item" data-step="countdown" data-intro="¡Y aquí tienes la cuenta regresiva! Puedes ver exactamente cuánto tiempo falta para nuestra aventura especial." data-step="4">
+                    <i data-lucide="calendar"></i>
+                    <span>Cuenta Regresiva</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 id="page-title">Dashboard de Sorpresa</h1>
+                    <p id="page-subtitle">Una experiencia especial diseñada con amor</p>
+                </div>
+                <div class="header-right">
+                    <div class="date-badge">
+                        <i data-lucide="calendar-days"></i>
+                        <span id="current-date"></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Clues Step -->
+            <div class="step-content active" id="step-clues" data-intro="¡Aquí están todas tus pistas! Las verdes ya están desbloqueadas y puedes leerlas. Las que están bloqueadas se abrirán cada 2 días." data-step="5">
+                <div class="clues-header">
+                    <h2><i data-lucide="key" style="margin-right: 8px;"></i>Pistas Desbloqueadas</h2>
+                    <p>Cada 2 días se desbloquea una nueva pista</p>
+                </div>
+                <div class="clues-grid" id="clues-container"></div>
+            </div>
+
+            <!-- Overview Step -->
+            <div class="step-content" id="step-overview">
+                <!-- Progreso Visual de Pistas PRIMERO -->
+                <div class="progress-path"></div>
+                
+                <!-- Order Summary DESPUÉS -->
+                <div class="order-summary">
+                    <div class="order-header">
+                        <h2><i data-lucide="package"></i> Estado del Pedido Especial</h2>
+                        <div class="order-id">ID: LOVE-GABY-2024</div>
+                    </div>
+                    
+                    <div class="order-timeline">
+                        <div class="timeline-step completed">
+                            <div class="step-icon"><i data-lucide="heart"></i></div>
+                            <div class="step-content">
+                                <h3>Pedido Confirmado</h3>
+                                <p>3 de Agosto 2024</p>
+                                <span class="status">✓ Completado</span>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-step in-progress">
+                            <div class="step-icon"><i data-lucide="truck"></i></div>
+                            <div class="step-content">
+                                <h3>Preparando Sorpresa</h3>
+                                <p id="days-progress">En proceso</p>
+                                <span class="status">🚀 En Progreso</span>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-step pending">
+                            <div class="step-icon"><i data-lucide="gift"></i></div>
+                            <div class="step-content">
+                                <h3>Entrega Especial</h3>
+                                <p>3 de Octubre 2025</p>
+                                <span class="status">⏳ Próximamente</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="order-details">
+                        <div class="detail-row">
+                            <span>Pistas Desbloqueadas:</span>
+                            <span id="clues-unlocked-display">0</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Progreso Completado:</span>
+                            <span id="progress-percent-display">0%</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Días Transcurridos:</span>
+                            <span id="days-count-display">0</span>
+                        </div>
+                        <div class="detail-row special">
+                            <span>Estado:</span>
+                            <span class="status-badge">💕 Preparando con Amor</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Countdown Step -->
+            <div class="step-content" id="step-countdown">
+                <div class="countdown-container">
+                    <h2><i data-lucide="timer" style="margin-right: 8px;"></i>Cuenta Regresiva Final</h2>
+                    <div class="countdown-display" id="final-countdown"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav">
+        <div class="mobile-nav-item active" data-step="clues">
+            <i data-lucide="puzzle"></i>
+            <span>Pistas</span>
+        </div>
+        <div class="mobile-nav-item" data-step="overview">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Resumen</span>
+        </div>
+        <div class="mobile-nav-item" data-step="countdown">
+            <i data-lucide="calendar"></i>
+            <span>Countdown</span>
+        </div>
+    </nav>
+    
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <!-- Intro.js for guided tour -->
+    <script src="https://unpkg.com/intro.js/minified/intro.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/intro.js/minified/introjs.min.css">
+    <script src="script.js"></script>
+</body>
+</html>
